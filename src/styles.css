@@ -1,0 +1,412 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  /* Accent colour of the UI (RGB triplets). */
+  --primary: 67 56 202; /* #4338ca indygo */
+  --primary-hover: 55 48 163; /* #3730a3 */
+  --logo: 67 56 202; /* logo colour in the light TV theme (official Stepan red: 232 72 46) */
+  /* Height of the part of the header that stays on screen while scrolling. */
+  --mast-height: 44px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --mast-height: 54px;
+  }
+}
+
+/* TV mode themes (?mode=tv = dark, ?mode=tv&theme=light = light). */
+.tv-theme-dark,
+.tv-theme-light {
+  font-family: "Segoe UI", Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+.tv-theme-dark {
+  --tv-bg: #0b1220;
+  --tv-panel: #0f1829;
+  --tv-line: rgba(255, 255, 255, 0.1);
+  --tv-line-strong: rgba(255, 255, 255, 0.15);
+  --tv-head: rgba(255, 255, 255, 0.03);
+  --tv-today: rgba(255, 255, 255, 0.08);
+  --tv-text: #ffffff;
+  --tv-text-2: #f1f5f9;
+  --tv-muted: #94a3b8;
+  --tv-muted-2: #cbd5e1;
+  --tv-chip-bg: rgba(255, 255, 255, 0.06);
+  --tv-chip-border: rgba(255, 255, 255, 0.15);
+  --tv-chip-text: #f8fafc;
+  --tv-overdue-bg: rgba(232, 62, 140, 0.25);
+  --tv-overdue-border: rgba(234, 85, 154, 0.4);
+  --tv-overdue-accent: #ea559a;
+  --tv-overdue-text: #ffffff;
+  --tv-overdue-label: #ea559a;
+  --tv-logo: #ffffff;
+}
+
+.tv-theme-light {
+  --tv-bg: #eef1f4;
+  --tv-panel: #ffffff;
+  --tv-line: #dfe5ec;
+  --tv-line-strong: #c5ced8;
+  --tv-head: #f8fafc;
+  --tv-today: #e2e8f0;
+  --tv-text: #1f2a37;
+  --tv-text-2: #1f2a37;
+  --tv-muted: #64748b;
+  --tv-muted-2: #475569;
+  --tv-chip-bg: #ffffff;
+  --tv-chip-border: #c5ced8;
+  --tv-chip-text: #1f2a37;
+  --tv-overdue-bg: #fceaf3;
+  --tv-overdue-border: #f29dc7;
+  --tv-overdue-accent: #e83e8c;
+  --tv-overdue-text: #69163d;
+  --tv-overdue-label: #c22b73;
+  --tv-logo: rgb(var(--logo));
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #ffffff;
+  color: #1c1b33;
+  font-family: Archivo, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@layer components {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Page ---------- */
+
+  .gutter {
+    @apply mx-auto max-w-[1920px] px-4 sm:px-5 min-[1501px]:px-7;
+  }
+
+  .page-bar {
+    @apply flex flex-wrap items-center gap-x-4 gap-y-3 pb-2.5 pt-2.5;
+    min-height: 60px;
+  }
+
+  .page-title {
+    @apply text-[26px] font-semibold leading-none tracking-[-0.01em] text-ink sm:text-[30px];
+  }
+
+  .page-note {
+    @apply text-base leading-tight text-soft sm:text-lg sm:leading-none;
+  }
+
+  .section-title {
+    @apply text-xl font-semibold leading-tight text-ink;
+  }
+
+  .label {
+    @apply text-sm font-medium text-soft;
+  }
+
+  .message-error {
+    @apply rounded-[3px] bg-[#fde4e3] px-3 py-2.5 text-[15px] text-[#8c0f14];
+  }
+
+  .message-empty {
+    @apply rounded-[3px] bg-tile px-4 py-10 text-center text-base text-soft;
+  }
+
+  /* ---------- Controls ---------- */
+
+  .field {
+    @apply block w-full rounded-[3px] border border-[#8b8aa3] bg-white px-3 text-base text-ink;
+    min-height: 2.625rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .field::placeholder {
+    color: #6d6c86;
+  }
+
+  textarea.field {
+    @apply py-2 leading-snug;
+  }
+
+  select.field {
+    @apply pr-8;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231c1b33' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+  }
+
+  /* Filters: filled with the neutral colour, without a frame. */
+  .field-quiet {
+    @apply border-transparent;
+    background-color: #eeeef4;
+    min-height: 2.5rem;
+  }
+
+  .field:focus {
+    @apply border-primary outline-none;
+    box-shadow: 0 0 0 1px rgb(var(--primary));
+  }
+
+  .btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-[3px] bg-control px-4 text-base font-medium leading-none text-ink transition-colors hover:bg-control-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-primary px-5 font-semibold text-white hover:bg-primary-hover;
+  }
+
+  .btn-danger {
+    @apply text-state-new hover:bg-[#fde4e3];
+  }
+
+  .icon-btn {
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] text-soft transition-colors hover:bg-control-hover hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+  }
+
+  /* Row of joined options (cell colour, topic filter). */
+  .segments {
+    @apply flex rounded-[3px] bg-control p-[3px] font-tight text-[15px] font-medium leading-none;
+  }
+
+  .segment {
+    @apply flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] px-3 py-2.5 text-ink hover:bg-control-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+  }
+
+  .segment-on {
+    @apply bg-ink text-white hover:bg-ink;
+  }
+
+  /* ---------- Board (office) ---------- */
+
+  .board {
+    display: grid;
+    gap: 2px;
+    grid-template-columns: 152px 236px var(--days);
+    grid-template-rows: 36px;
+    grid-auto-rows: minmax(51px, auto);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .board-corner,
+  .board-day {
+    @apply rounded-[2px] bg-head;
+    /* Day names stay under the header when the board is scrolled. */
+    position: sticky;
+    top: calc(var(--mast-height) + 2px);
+    z-index: 5;
+    box-shadow: 0 -2px 0 2px #ffffff;
+  }
+
+  .board-corner {
+    @apply flex items-center pl-3 text-[15px] text-soft;
+    grid-column: 1 / 3;
+  }
+
+  .board-day {
+    @apply flex items-center justify-center gap-2 whitespace-nowrap text-base;
+  }
+
+  .board-section {
+    @apply flex items-center rounded-[2px] bg-mast pl-3 pr-2.5 text-base font-semibold leading-[1.1] text-white;
+  }
+
+  .board-area {
+    @apply flex items-center rounded-[2px] bg-head px-3 py-1 font-tight text-[15px] font-medium leading-[1.15];
+  }
+
+  .cell {
+    @apply relative flex min-w-0 flex-col gap-[2px] overflow-hidden rounded-[2px];
+  }
+
+  .cell-selected {
+    outline: 3px solid rgb(var(--primary));
+    outline-offset: -1px;
+  }
+
+  .cell-empty {
+    @apply flex flex-1 items-center justify-center rounded-[2px] font-tight text-sm font-medium;
+  }
+
+  .cell-empty svg {
+    opacity: 0;
+  }
+
+  .cell-empty:hover svg,
+  .cell-empty:focus-visible svg {
+    opacity: 1;
+  }
+
+  /* Add a problem / set the colour in a cell already covered by plates. */
+  .cell-more {
+    @apply absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-[2px] bg-white text-ink;
+    opacity: 0;
+    box-shadow: 0 0 0 1px rgba(28, 27, 51, 0.25);
+  }
+
+  .cell:hover .cell-more,
+  .cell:focus-within .cell-more,
+  .cell-selected .cell-more {
+    opacity: 1;
+  }
+
+  .cell-rest {
+    @apply bg-head px-[9px] py-1 text-left font-tight text-sm font-medium leading-tight text-ink;
+  }
+
+  .plate {
+    @apply flex min-w-0 flex-col justify-between text-left font-tight;
+    flex: 1 0 auto;
+  }
+
+  .plate-title {
+    @apply px-[9px] pt-1 text-[15px] font-semibold;
+    line-height: 1.07;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  .plate-foot {
+    @apply flex justify-between gap-x-2 whitespace-nowrap px-[9px] pb-[3px] pt-px text-[13px] font-medium;
+    line-height: 1.15;
+  }
+
+  .plate-late .plate-foot {
+    @apply mt-[3px] bg-state-late pt-[2px] font-semibold text-state-late-ink;
+  }
+
+  .cell-empty:hover,
+  .cell-rest:hover,
+  button.plate:hover {
+    filter: brightness(0.95);
+  }
+
+  .cell-empty:focus-visible,
+  .cell-more:focus-visible,
+  .cell-rest:focus-visible,
+  button.plate:focus-visible {
+    outline: 3px solid #1c1b33;
+    outline-offset: -3px;
+  }
+
+  /* Larger plate used in lists (Problemy, Archiwum on a phone). */
+  .plate-lg .plate-title {
+    @apply px-3.5 pt-2.5 text-lg leading-[1.15];
+    -webkit-line-clamp: 3;
+  }
+
+  .plate-lg .plate-foot {
+    @apply px-3.5 pb-2 pt-1.5 text-[15px];
+  }
+
+  .plate-lg.plate-late .plate-foot {
+    @apply mt-2 pt-[7px];
+  }
+
+  /* Touch screens have no hover: the "+" is always visible there. */
+  @media (hover: none) {
+    .cell-more {
+      opacity: 1;
+    }
+
+    .cell .plate-first .plate-title {
+      padding-right: 34px;
+    }
+  }
+
+  @media (max-width: 1500px) {
+    .board {
+      grid-template-columns: 124px 186px var(--days-compact);
+    }
+
+    .board-section {
+      @apply font-tight;
+    }
+
+    .board .board-area {
+      font-size: 14px;
+    }
+
+    .board .plate-title {
+      -webkit-line-clamp: 3;
+      font-size: 14.5px;
+    }
+
+    .board .plate-foot {
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (max-width: 1200px) {
+    .board {
+      grid-template-columns: 112px 144px var(--days-compact);
+      grid-template-rows: 44px;
+    }
+
+    .board-section {
+      @apply pl-2 pr-1.5;
+    }
+
+    .board-day {
+      @apply flex-col gap-0 text-sm leading-tight;
+    }
+  }
+
+  /* ---------- Cell popover: next to the cell, a bottom sheet on phones ---------- */
+
+  .cell-pop {
+    @apply absolute z-20 w-[330px] rounded-[4px] bg-white p-4;
+    left: var(--pop-x, 0);
+    top: var(--pop-y, 0);
+    box-shadow: 0 0 0 1px #c9c8dc, 0 14px 34px rgba(28, 27, 51, 0.22);
+  }
+
+  .cell-pop-shade {
+    display: none;
+  }
+
+  @media (max-width: 1023px) {
+    .cell-pop {
+      @apply fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-[560px] rounded-b-none pb-6 pt-5;
+      top: auto;
+    }
+
+    .cell-pop-shade {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(28, 27, 51, 0.45);
+    }
+  }
+
+  /* ---------- Tables built from tiles ---------- */
+
+  .tiles-table {
+    @apply w-full border-separate text-[15px] leading-snug;
+    border-spacing: 2px;
+  }
+
+  .tiles-table th {
+    @apply whitespace-nowrap rounded-[2px] bg-head px-3 text-left font-medium text-ink;
+    height: 36px;
+  }
+
+  /* :where keeps the fill weak, so a cell can take the colour of a state. */
+  :where(.tiles-table td) {
+    @apply rounded-[2px] bg-tile px-3 py-2;
+  }
+}

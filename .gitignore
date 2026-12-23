@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.sqlite
+test-results/
+.env
+.env.*
+.gitmeta/
+AGENTS.md
