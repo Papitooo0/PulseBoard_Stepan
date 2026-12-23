@@ -10,6 +10,8 @@ Cyfrowa tablica problemow produkcyjnych zbudowana zgodnie ze `SPEC_v2.md`.
 
 ## Uruchomienie
 
+Wymagany Node.js w wersji 22-26 (sprawdzone na 22.24.0 i 26.14.0).
+
 ```bash
 npm install
 npm run dev

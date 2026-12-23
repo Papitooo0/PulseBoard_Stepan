@@ -19,7 +19,7 @@
   "dependencies": {
     "@fontsource/archivo": "^5.3.1",
     "@fontsource/archivo-narrow": "^5.3.1",
-    "better-sqlite3": "^11.9.1",
+    "better-sqlite3": "^12.11.1",
     "clsx": "^2.1.1",
     "cors": "^2.8.5",
     "date-fns": "^4.1.0",
@@ -39,5 +39,9 @@
     "postcss": "^8.5.3",
     "tailwindcss": "^3.4.17",
     "vite": "^6.2.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "esbuild@0.25.12": true
   }
 }
